@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haroon Salman | Web Developer, Shopify Developer, Liquid Coder</title>
+<meta name="claude:search" content="Personal portfolio website of Haroon Salman, a web developer and Shopify Liquid coder studying at KFUEIT. Dark page with orange and electric blue accents, a Liquid code window in the hero, skills, services, placeholder projects, education and a contact form. Similar to a developer portfolio or freelance landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Haroon Salman builds responsive websites and customizes Shopify stores with Liquid, HTML, CSS, JavaScript and Bootstrap.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16171b; --bg2:#1d1f25; --card:#22242b; --line:#2e313a;
+  --text:#f2f3f5; --muted:#a2a6b0;
+  --orange:#ff7a1a; --blue:#2d8cff;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4rem,9vw,7rem) 0}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.8rem}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 2.5rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--orange);color:#111;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+
+/* background glow */
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.22;animation:drift 22s ease-in-out infinite alternate}
+.glow i:first-child{width:420px;height:420px;background:var(--orange);top:-120px;right:-100px}
+.glow i:last-child{width:480px;height:480px;background:var(--blue);bottom:-160px;left:-140px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,40px)}}
+
+/* nav */
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:rgba(22,23,27,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.2rem var(--head);text-decoration:none}
+.logo b{color:var(--orange)}
+.menu{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;color:var(--muted);font-weight:500;transition:color .2s}
+.menu a:hover,.menu a.on{color:var(--text)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer}
+@media(max-width:780px){
+  .burger{display:block}
+  .menu{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);display:none}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:1rem 1.25rem}
+}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:7rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.role{color:var(--muted);font-weight:500;margin:0 0 1.2rem}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{background:linear-gradient(95deg,var(--orange),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.tag{color:var(--muted);font-size:1.15rem;max-width:46ch;margin:1.4rem 0 2rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.9rem 1.6rem;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font:700 1rem var(--body);transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:var(--orange);color:#17120d;box-shadow:0 8px 28px -8px rgba(255,122,26,.6)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(255,122,26,.8)}
+.btn.sec{border-color:var(--blue);color:var(--text)}
+.btn.sec:hover{background:rgba(45,140,255,.14)}
+.hero .name,.hero h1,.hero .tag,.hero .btns,.code{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.1s}.hero .tag{animation-delay:.2s}.hero .btns{animation-delay:.3s}.code{animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+/* Liquid window */
+.code{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px -30px rgba(45,140,255,.45);overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:.85rem}
+.code .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.code .bar i:nth-child(1){background:var(--orange)}.code .bar i:nth-child(2){background:var(--blue)}
+.code .bar span{margin-left:.6rem}
+.code pre{margin:0;padding:1.2rem 1.3rem;overflow-x:auto;font:.95rem/1.75 ui-monospace,Menlo,Consolas,monospace;color:#d6d9e0}
+.k{color:var(--blue)}.s{color:var(--orange)}.c{color:#6d7380}
+.avatar{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;border-top:1px solid var(--line)}
+.avatar .ph{width:56px;height:56px;border-radius:50%;border:2px dashed var(--orange);display:grid;place-items:center;font-size:.65rem;text-align:center;color:var(--muted);flex:none;line-height:1.2}
+.avatar small{color:var(--muted)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem}
+.about p{color:var(--muted);margin:0 0 1.1rem;max-width:62ch}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem;align-self:start}
+.facts h3{font-size:1.15rem;margin-bottom:1rem}
+.facts dl{margin:0}.facts dt{color:var(--muted);font-size:.9rem}.facts dd{margin:0 0 1rem;font-weight:500}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 18px 40px -22px rgba(255,122,26,.6)}
+.card h3{font-size:1.3rem;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--blue));color:#111;font-size:1.05rem;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:.3rem .85rem;font-size:.92rem}
+.svc{background:var(--bg2)}
+.svc h3{font-size:1.12rem;margin-bottom:.5rem}
+.svc p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* projects */
+.proj{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;font:800 1.1rem var(--head);color:rgba(255,255,255,.88);background:linear-gradient(135deg,var(--c1),var(--c2));position:relative}
+.thumb em{position:absolute;top:.8rem;left:.8rem;font:600 .75rem var(--body);font-style:normal;background:rgba(0,0,0,.55);padding:.25rem .65rem;border-radius:999px}
+.proj .body{padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
+.proj h3{font-size:1.25rem;margin:0}
+.proj p{margin:0;color:var(--muted);font-size:.98rem}
+.proj .links{margin-top:auto;display:flex;gap:1rem}
+.links a{font-weight:700;color:var(--blue);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links a[aria-disabled="true"]{color:var(--muted);pointer-events:none;font-weight:500}
+
+/* education */
+.edu{display:flex;gap:1.4rem;align-items:flex-start;max-width:720px}
+.edu h3{font-size:1.35rem;margin-bottom:.3rem}
+.edu p{margin:.15rem 0;color:var(--muted)}
+.ph-txt{color:var(--orange)!important}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.4rem;font-weight:500;font-size:.95rem}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;color:var(--text);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,140,255,.25)}
+textarea{min-height:150px;resize:vertical}
+#status{min-height:1.5rem;margin:0;font-size:.95rem}
+#status.err{color:#ff8a7a}#status.ok{color:#6fe0a0}
+.info{display:grid;gap:1rem;align-content:start}
+.info .card{padding:1.2rem 1.4rem}
+.info small{color:var(--muted);display:block}
+.social{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}
+.social a{border:1px solid var(--line);border-radius:10px;padding:.5rem 1rem;text-decoration:none;font-weight:500;transition:border-color .2s}
+.social a:hover{border-color:var(--blue)}
+.social a[aria-disabled="true"]{color:var(--muted);border-style:dashed;pointer-events:none}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);text-align:center;font-size:.95rem}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#home">Haroon<b>.</b>dev</a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">&#9776;</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="role name">Haroon Salman &nbsp;|&nbsp; Web Developer, Shopify Developer, Liquid Coder</p>
+      <h1>Building modern websites &amp; <span>powerful Shopify experiences.</span></h1>
+      <p class="tag">Turning creative ideas into responsive websites and seamless eCommerce experiences.</p>
+      <div class="btns">
+        <a class="btn pri" href="#projects">Explore my work</a>
+        <a class="btn sec" href="#contact">Contact me</a>
+        <a class="btn sec" href="assets/Haroon-Salman-CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <div class="code" aria-label="Liquid code sample">
+      <div class="bar"><i></i><i></i><i></i><span>sections/developer.liquid</span></div>
+<pre><code><span class="c">{% comment %} Shopify theme work {% endcomment %}</span>
+<span class="k">{% assign</span> dev <span class="k">=</span> <span class="s">"Haroon Salman"</span> <span class="k">%}</span>
+<span class="k">{% for</span> skill <span class="k">in</span> skills <span class="k">%}</span>
+  &lt;span&gt;{{ skill <span class="k">|</span> escape }}&lt;/span&gt;
+<span class="k">{% endfor %}</span></code></pre>
+      <div class="avatar">
+        <div class="ph">Your photo</div>
+        <small><b>Profile image placeholder.</b><br>Replace the dashed circle with your photo.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I’m Haroon Salman, a B.S. student at Khwaja Fareed University of Engineering and Information Technology (KFUEIT). I build websites and customize Shopify stores, and I like it most when a rough idea turns into something people can actually click through and use.</p>
+      <p>On the Shopify side I write Liquid and customize themes. On the web side I work with HTML5, CSS3, JavaScript and Bootstrap, and I care about layouts that stay clean from a phone to a wide desktop screen.</p>
+      <p>I keep learning new techniques and building projects to sharpen my skills. If you need a professional website or a Shopify store that fits your brand, I’d like to hear about it.</p>
+    </div>
+    <aside class="facts">
+      <h3>Quick facts</h3>
+      <dl>
+        <dt>Studying</dt><dd>B.S. at KFUEIT</dd>
+        <dt>Focus</dt><dd>Websites and Shopify customization</dd>
+        <dt>Works with</dt><dd>Liquid, HTML5, CSS3, JavaScript, Bootstrap</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Technical skills</h2>
+    <p class="lead">The tools I use to build and customize websites.</p>
+    <div class="grid g3" id="skillGrid"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="lead">What I can build or customize for you.</p>
+    <div class="grid g3" id="svcGrid"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">These cards are placeholders. Replace them with your real work in the <code>PROJECTS</code> list at the bottom of this file.</p>
+    <div class="grid g3" id="projGrid"></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="card edu">
+      <div class="ico" aria-hidden="true">&#127891;</div>
+      <div>
+        <h3>Khwaja Fareed University of Engineering and Information Technology (KFUEIT)</h3>
+        <p>Bachelor of Science (B.S.)</p>
+        <p class="ph-txt">[Department / major: add yours]</p>
+        <p class="ph-txt">[Study period or expected graduation: add yours]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact me</h2>
+      <p class="lead">Have a website or Shopify project in mind? Send a message and I’ll get back to you.</p>
+      <form id="form" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Subject<input name="subject" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn pri" type="submit">Send message</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="info">
+      <div class="card"><small>Email</small><b><a id="emailOut" href="mailto:mrharoonsalman@gmail.com">mrharoonsalman@gmail.com</a></b></div>
+      <div class="card"><small>Phone</small><b><a href="tel:+923294845145">03294845145</a></b></div>
+      <div class="card"><small>Curriculum vitae</small><a class="btn pri" style="margin-top:.6rem" href="assets/Haroon-Salman-CV.pdf" download>Download CV</a></div>
+      <div class="card"><small>Find me online</small><div class="social" id="social"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr"></span> Haroon Salman. Web Developer | Shopify Developer | Liquid Coder.</div></footer>
+
+<script>
+/* ===== EDIT ME: everything you may want to change lives here ===== */
+const CONFIG = {
+  email: "mrharoonsalman@gmail.com",
+  social: [             /* add real URLs; empty ones show as placeholders */
+    {label:"GitHub",   url:""},
+    {label:"LinkedIn", url:""},
+    {label:"Instagram",url:""}
+  ]
+};
+const SKILLS = [
+  {icon:"</>", title:"Frontend Development", items:["HTML5","CSS3","JavaScript","Bootstrap"]},
+  {icon:"&#128722;", title:"Shopify Development", items:["Shopify Store Development","Shopify Liquid Coding","Shopify Theme Customization","eCommerce Website Customization"]},
+  {icon:"&#9881;", title:"Web Development", items:["Responsive Website Development","Frontend Development","UI Implementation","Website Customization"]}
+];
+const SERVICES = [
+  ["Custom Website Development","Websites built around your brand and goals, from layout to launch."],
+  ["Responsive Website Design","Pages that look and work well on phones, tablets and desktops."],
+  ["Shopify Store Development","A Shopify store set up and shaped for how you sell."],
+  ["Shopify Theme Customization","Edits and new features for your existing Shopify theme."],
+  ["Shopify Liquid Development","Custom sections and templates written in clean Liquid."],
+  ["Frontend Development","Clear, maintainable interfaces that turn designs into working pages."],
+  ["HTML, CSS and JavaScript Development","Hand-written code for layouts, styling and interactive features."],
+  ["Bootstrap-Based Website Development","Fast, consistent sites built on the Bootstrap grid and components."]
+];
+const PROJECTS = [  /* placeholders: replace title, description, tech, live and github */
+  {title:"Project name 1", desc:"Placeholder: describe what this project does and what you built.", tech:["HTML5","CSS3","JavaScript"], live:"", github:"", c1:"#ff7a1a", c2:"#7a3a12"},
+  {title:"Project name 2", desc:"Placeholder: a Shopify store or theme customization you completed.", tech:["Shopify","Liquid"], live:"", github:"", c1:"#2d8cff", c2:"#16407a"},
+  {title:"Project name 3", desc:"Placeholder: an upcoming project you are working on.", tech:["Bootstrap","JavaScript"], live:"", github:"", c1:"#ff7a1a", c2:"#2d8cff"}
+];
+/* ================================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("#skillGrid").innerHTML = SKILLS.map(g => `
+  <article class="card"><h3><span class="ico" aria-hidden="true">${g.icon}</span>${g.title}</h3>
+  <ul class="tags">${g.items.map(i => `<li>${i}</li>`).join("")}</ul></article>`).join("");
+
+$("#svcGrid").innerHTML = SERVICES.map(s => `
+  <article class="card svc"><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join("");
+
+const link = (url, text) => url
+  ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+  : `<a href="#projects" aria-disabled="true" tabindex="-1">${text} (add link)</a>`;
+$("#projGrid").innerHTML = PROJECTS.map(p => `
+  <article class="card proj">
+    <div class="thumb" style="--c1:${p.c1};--c2:${p.c2}"><em>Placeholder</em>${esc(p.title)}</div>
+    <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+    <ul class="tags">${p.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    <div class="links">${link(p.live, "Live project")}${link(p.github, "GitHub")}</div></div>
+  </article>`).join("");
+
+$("#social").innerHTML = CONFIG.social.map(s => s.url
+  ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${s.label}</a>`
+  : `<a href="#contact" aria-disabled="true" tabindex="-1">${s.label} (add link)</a>`).join("");
+if (CONFIG.email) $("#emailOut").textContent = CONFIG.email;
+$("#yr").textContent = new Date().getFullYear();
+
+/* mobile menu */
+const burger = document.querySelector(".burger"), menu = $("#menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+
+/* highlight current section */
+const links = [...menu.querySelectorAll("a")];
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+}
+
+/* contact form: opens the visitor's email app addressed to you */
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, st = $("#status"), v = n => f.elements[n].value.trim();
+  const fail = m => { st.className = "err"; st.textContent = m; };
+  if (!v("name") || !v("email") || !v("subject") || !v("message")) return fail("Please fill in every field.");
+  if (!/^\S+@\S+\.\S+$/.test(v("email"))) return fail("Enter a valid email address.");
+  if (!CONFIG.email) return fail("Sending is not set up yet. Add your email to CONFIG in the page code.");
+  const body = `${v("message")}\n\nFrom: ${v("name")} (${v("email")})`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(v("subject"))}&body=${encodeURIComponent(body)}`;
+  st.className = "ok"; st.textContent = "Opening your email app to send the message.";
+  f.reset();
+});
+</script>
+</body>
+</html>
